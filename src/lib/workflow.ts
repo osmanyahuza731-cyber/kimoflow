@@ -15,6 +15,18 @@ export const JOB_STATUSES = [
 
 export type JobStatus = (typeof JOB_STATUSES)[number];
 
+type MaterialRequirement = {
+  quantity_consumed: number;
+  quantity_required: number;
+  inventory_items: { quantity: number } | null;
+};
+
+/** Already consumed materials must not be charged again on a resumed job. */
+export function hasMaterialShortage(material: MaterialRequirement): boolean {
+  return Number(material.quantity_consumed) === 0 &&
+    Number(material.inventory_items?.quantity ?? 0) < Number(material.quantity_required);
+}
+
 export const JOB_STATUS_LABELS: Record<JobStatus, string> = {
   draft: "Draft",
   quoted: "Quoted",

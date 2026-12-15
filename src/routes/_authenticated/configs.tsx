@@ -16,6 +16,8 @@ import { EmptyState, LoadingRow, PageHeader, Panel, StatusBadge, TableShell, Td,
 export const Route = createFileRoute("/_authenticated/configs")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Configs — KIMO GRAPHYX" },
       { name: "description", content: "Categories, services, pricing, stores, accounts, users and company settings." },
       { property: "og:title", content: "Configs — KIMO GRAPHYX" },

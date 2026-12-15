@@ -16,6 +16,8 @@ import { EmptyState, ErrorNote, LoadingRow, MetricTile, PageHeader, Panel, Table
 export const Route = createFileRoute("/_authenticated/ledger")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Ledger — KIMO GRAPHYX" },
       { name: "description", content: "Cash book, expenses and profit & loss from recorded transactions." },
       { property: "og:title", content: "Ledger — KIMO GRAPHYX" },

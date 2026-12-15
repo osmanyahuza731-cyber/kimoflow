@@ -17,6 +17,8 @@ export const Route = createFileRoute("/_authenticated/jobs/")({
   validateSearch: (s: Record<string, unknown>): { status?: string } => (typeof s.status === "string" ? { status: s.status } : {}),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Jobs — KIMO GRAPHYX" },
       { name: "description", content: "All production jobs with status, payment and deadlines." },
       { property: "og:title", content: "Jobs — KIMO GRAPHYX" },

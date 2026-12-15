@@ -12,6 +12,8 @@ import { EmptyState, ErrorNote, LoadingRow, PageHeader, Panel, StatusBadge, Tabl
 export const Route = createFileRoute("/_authenticated/customers/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Customers — KIMO GRAPHYX" },
       { name: "description", content: "All KIMO GRAPHYX customers, artists and organisations." },
       { property: "og:title", content: "Customers — KIMO GRAPHYX" },

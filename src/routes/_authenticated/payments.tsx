@@ -16,6 +16,8 @@ import { EmptyState, LoadingRow, MetricTile, PageHeader, Panel, StatusBadge, Tab
 export const Route = createFileRoute("/_authenticated/payments")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Payments — KIMO GRAPHYX" },
       { name: "description", content: "Record, confirm and track payments and debtors." },
       { property: "og:title", content: "Payments — KIMO GRAPHYX" },

@@ -8,9 +8,16 @@
 
 ## Remaining
 - [x] Restyle app to match kimographyxgh.com: logo, dark charcoal + orange + purple, fonts (sign-in page and app shell)
-- [ ] Notifications (internal system) — not built
-- [ ] Customer messaging layer (no provider configured) — not built
-- [ ] Website lead webhook for kimographyxgh.com — not built
+- [x] Notifications — internal bell and automatic alerts implemented; phone placement and error feedback corrected
+- [x] Customer messaging layer — queue and history implemented
+- [ ] Send customer messages — requires a configured messaging provider
+- [x] Secure website lead webhook implemented
+- [ ] Connect kimographyxgh.com to the lead webhook — requires changes to that website
 - [ ] In-app backups — not built (rely on platform backups)
-- [ ] Mobile viewport pass on key flows
-- [ ] Job materials: seed recipes exist (service_materials=4) but job_materials=0 — verify material consumption flow on a job with materials
+- [x] Mobile viewport pass on registrations, jobs, payments and assets; no page overflow
+- [x] Insufficient-stock production block verified; shared shortage checks cover all production-entry transitions
+- [ ] Successful material-consumption flow — requires a dedicated test job and sufficient stock
+- [x] Quick error pass: all nine main pages load signed in without browser errors; basic security scan reports no issues
+- [x] Confirmation failure stays visible in its dialog with retry available; verified using an intercepted failed response without modifying a payment
+- [x] Mobile notification panel is visible and contained at 390px; four stock regression tests pass
+- [x] Individual content pages include complete title, description and social-preview metadata

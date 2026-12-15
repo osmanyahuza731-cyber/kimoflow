@@ -13,6 +13,8 @@ import { PageHeader, Panel, StatusBadge } from "@/components/ui-kit";
 export const Route = createFileRoute("/_authenticated/registrations")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Registrations — KIMO GRAPHYX" },
       { name: "description", content: "Register walk-in customers, artists and organisations." },
       { property: "og:title", content: "Registrations — KIMO GRAPHYX" },

@@ -14,6 +14,8 @@ import printFloor from "@/assets/print-floor.jpg";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Sign in — KIMO GRAPHYX" },
       { name: "description", content: "Staff sign-in for the KIMO GRAPHYX business management system." },
       { property: "og:title", content: "Sign in — KIMO GRAPHYX" },

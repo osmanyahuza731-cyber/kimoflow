@@ -14,6 +14,8 @@ import { EmptyState, LoadingRow, MetricTile, PageHeader, Panel, TableShell, Td, 
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Reports — KIMO GRAPHYX" },
       { name: "description", content: "Sales, jobs, payments, inventory, profitability and staff reports." },
       { property: "og:title", content: "Reports — KIMO GRAPHYX" },

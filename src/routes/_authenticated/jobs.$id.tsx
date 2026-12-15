@@ -9,7 +9,7 @@ import { useCurrentUser } from "@/hooks/use-session";
 import { companyQuery, unwrap } from "@/lib/queries";
 import { ACCEPT, errMsg, openFile, uploadFile } from "@/lib/actions";
 import { dateTime, money, number, shortDate, titleCase } from "@/lib/format";
-import { JOB_STATUS_LABELS, JOB_STATUS_TONE, JOB_TRANSITIONS, PAYMENT_STATUS_TONE, type JobStatus } from "@/lib/workflow";
+import { hasMaterialShortage, JOB_STATUS_LABELS, JOB_STATUS_TONE, JOB_TRANSITIONS, PAYMENT_STATUS_TONE, type JobStatus } from "@/lib/workflow";
 import { Btn, ConfirmAction, Field, Input, Tabs } from "@/components/forms";
 import { RecordPaymentButton } from "@/components/payment-dialog";
 import { ErrorNote, LoadingRow, PageHeader, Panel, StatusBadge, TableShell, Td, Th } from "@/components/ui-kit";
@@ -17,6 +17,8 @@ import { ErrorNote, LoadingRow, PageHeader, Panel, StatusBadge, TableShell, Td, 
 export const Route = createFileRoute("/_authenticated/jobs/$id")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Job — KIMO GRAPHYX" },
       { name: "description", content: "Job details, workflow, materials, costing and payments." },
       { property: "og:title", content: "Job — KIMO GRAPHYX" },
@@ -63,7 +65,7 @@ function JobPage() {
   const status = job.status as JobStatus;
   const balance = Number(job.total) - Number(job.amount_paid);
   const pendingPaid = payments.filter((p) => p.status === "pending").reduce((s, p) => s + Number(p.amount), 0);
-  const shortages = mats.filter((m) => m.quantity_consumed === 0 && Number(m.inventory_items?.quantity ?? 0) < Number(m.quantity_required));
+  const shortages = mats.filter(hasMaterialShortage);
 
   async function move(to: JobStatus, reason = "") {
     const { error } = await supabase.rpc("change_job_status", { _job_id: id, _to: to, _reason: reason });
@@ -93,8 +95,8 @@ function JobPage() {
 
       {user?.can("jobs.manage") && JOB_TRANSITIONS[status].length ? (
         <Panel className="mb-5" title="Next step" description="Only allowed moves are shown. The system checks your role and stock before accepting.">
-          {status === "ready_for_production" && shortages.length ? (
-            <div className="mb-3"><ErrorNote message={`Production blocked — insufficient stock: ${shortages.map((m) => `${m.inventory_items?.name} (need ${number(m.quantity_required, 2)} ${m.inventory_items?.unit}, have ${number(m.inventory_items?.quantity, 2)})`).join("; ")}. A storekeeper must add or transfer stock.`} /></div>
+          {JOB_TRANSITIONS[status].includes("in_production") && shortages.length ? (
+            <div className="mb-3"><ErrorNote message={`Production blocked — insufficient stock: ${shortages.map((m) => `${m.inventory_items?.name ?? "Unavailable material"} (required ${number(m.quantity_required, 2)} ${m.inventory_items?.unit ?? "units"}, available ${number(m.inventory_items?.quantity ?? 0, 2)} ${m.inventory_items?.unit ?? "units"})`).join("; ")}. A storekeeper must add or transfer stock.`} /></div>
           ) : null}
           <div className="flex flex-wrap gap-2">
             {JOB_TRANSITIONS[status].map((to) =>
@@ -154,7 +156,7 @@ function JobPage() {
             <TableShell>
               <thead><tr><Th>Item</Th><Th className="text-right">Required</Th><Th className="text-right">In stock</Th><Th className="text-right">Consumed</Th>{canMoney ? <Th className="text-right">Cost</Th> : null}<Th>Status</Th></tr></thead>
               <tbody>{mats.map((m) => {
-                const short = m.quantity_consumed === 0 && Number(m.inventory_items?.quantity) < Number(m.quantity_required);
+                const short = hasMaterialShortage(m);
                 return (<tr key={m.id}><Td>{m.inventory_items?.name}</Td><Td className="tabular text-right">{number(m.quantity_required, 2)} {m.inventory_items?.unit}</Td><Td className="tabular text-right">{number(m.inventory_items?.quantity, 2)}</Td><Td className="tabular text-right">{number(m.quantity_consumed, 2)}</Td>{canMoney ? <Td className="tabular text-right">{money(m.total_cost)}</Td> : null}<Td>{Number(m.quantity_consumed) > 0 ? <StatusBadge label="Consumed" tone="success" /> : short ? <StatusBadge label="Insufficient" tone="danger" /> : <StatusBadge label="Available" tone="info" />}</Td></tr>);
               })}</tbody>
             </TableShell>

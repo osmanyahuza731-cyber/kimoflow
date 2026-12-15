@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep material-shortage decisions in the shared workflow helper so warnings and production controls agree; the database remains the final authority.

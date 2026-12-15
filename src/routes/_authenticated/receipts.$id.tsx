@@ -11,6 +11,8 @@ import { ErrorNote, LoadingRow } from "@/components/ui-kit";
 export const Route = createFileRoute("/_authenticated/receipts/$id")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Receipt — KIMO GRAPHYX" },
       { name: "description", content: "Official payment receipt." },
       { property: "og:title", content: "Receipt — KIMO GRAPHYX" },

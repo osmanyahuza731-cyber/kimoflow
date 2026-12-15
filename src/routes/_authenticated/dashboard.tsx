@@ -11,6 +11,8 @@ import { EmptyState, ErrorNote, LoadingRow, MetricTile, PageHeader, Panel, Statu
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Dashboard — KIMO GRAPHYX" },
       { name: "description", content: "Live overview of sales, jobs, stock and machines at KIMO GRAPHYX." },
       { property: "og:title", content: "Dashboard — KIMO GRAPHYX" },

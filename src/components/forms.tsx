@@ -1,5 +1,6 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { errMsg } from "@/lib/actions";
 
 import { cn } from "@/lib/utils";
 import {
@@ -138,6 +139,7 @@ export function ConfirmAction({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   return (
     <>
       {trigger(() => setOpen(true))}
@@ -157,10 +159,13 @@ export function ConfirmAction({
               disabled={requireReason && !reason.trim()}
               onClick={async () => {
                 setBusy(true);
+                setError(null);
                 try {
                   await onConfirm(reason.trim());
                   setOpen(false);
                   setReason("");
+                } catch (cause) {
+                  setError(errMsg(cause));
                 } finally {
                   setBusy(false);
                 }
@@ -171,6 +176,7 @@ export function ConfirmAction({
           </>
         }
       >
+        {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
         {requireReason ? (
           <Field label="Reason" required>
             <Textarea value={reason} onChange={(e) => setReason(e.target.value)} />
