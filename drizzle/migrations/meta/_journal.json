@@ -15,6 +15,13 @@
       "when": 1793979488677,
       "tag": "0001_tighten_update_checks_and_staff_privacy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797363028767,
+      "tag": "0002_add_admin_weekly_metrics",
+      "breakpoints": true
     }
   ]
 }

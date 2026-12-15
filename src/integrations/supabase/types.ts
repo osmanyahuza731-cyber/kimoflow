@@ -1835,6 +1835,10 @@ export type Database = {
         Returns: Json
       }
       confirm_payment: { Args: { _payment_id: string }; Returns: string }
+      get_admin_weekly_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_private_profiles: {
         Args: Record<PropertyKey, never>
         Returns: {
